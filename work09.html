@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>《摺盒十二月》主題式知識桌曆設計企劃</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="42909431-1bf1-8021-90a1-e1cea3724e38" class="page sans"><header><h1 class="page-title" dir="auto"><strong>《摺盒十二月》主題式知識桌曆設計企劃</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="42909431-1bf1-803b-84b3-cd07fe352e4b" class="" dir="auto"><strong>《摺盒十二月》主題式知識桌曆設計企劃</strong></h1><blockquote id="42909431-1bf1-805d-9694-f3e6037d3591" class="" dir="auto">Origami Box Calendar — 12 Months of Origami Boxes<p id="42909431-1bf1-802d-8702-e020c8ce4ba0" class="" dir="auto">摺紙工藝 × 紙材知識 × 數學幾何 × 視覺傳達 × 生活應用</p></blockquote><h2 id="42909431-1bf1-8052-83aa-e4532f6f3d69" class="" dir="auto"><strong>1. 設計動機與理念</strong></h2><p id="42909431-1bf1-806f-b6b6-cefce8ac5d66" class="" dir="auto">以自行摺製的各類紙盒作品為主題，設計一套具有系列性、知識性、實用性及收藏價值的年度活頁式桌曆。</p><p id="42909431-1bf1-807e-a17a-cc9dbee1490b" class="" dir="auto">透過十二個月份，介紹十二種不同造型的紙盒作品，結合紙材知識、摺線圖、數學幾何原理及數位學習資源，讓使用者除了欣賞摺紙工藝，也能進一步學習與實作。</p><h3 id="42909431-1bf1-8083-b3ec-d1cfbc270d34" class="" dir="auto"><strong>核心設計理念</strong></h3><ul id="42909431-1bf1-800b-981f-fb4647c1587f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">推廣摺紙工藝，特別是具有實用性的摺紙作品。</li></ul><ul id="42909431-1bf1-80dc-9fe6-e87176f79069" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以紙盒作為摺紙工藝的主要創作主題。</li></ul><ul id="42909431-1bf1-80ab-98ba-cdbfc6c6fae5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過作品攝影呈現紙盒造型與紙材質感。</li></ul><ul id="42909431-1bf1-8048-92b8-e205bb1d18d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">介紹常見適合摺紙的紙材及其特色。</li></ul><ul id="42909431-1bf1-80da-8ff9-dc8fd8b33e90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳遞摺紙與數學幾何之間的關聯。</li></ul><ul id="42909431-1bf1-8088-a02a-ca2ae68ac0e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過 QR Code 延伸至數位學習資源。</li></ul><ul id="42909431-1bf1-805d-b18a-ee59a452e3dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓桌曆兼具日常使用、知識學習與工藝收藏的價值。</li></ul><p id="42909431-1bf1-805f-9026-fe7035f7bf28" class="" dir="auto"><strong>讓時間成為學習工藝的節奏，讓每一張紙成為生活中的一件作品。</strong></p><h2 id="42909431-1bf1-803e-880e-dd2ec9a3dd9f" class="" dir="auto"><strong>2. 主題名稱</strong></h2><table id="42909431-1bf1-80d6-a459-c93e56959b97" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-8029-a8b1-e330f83f27ed" dir="ltr"><th id="i^~G" class="simple-table-header-color simple-table-header">項目</th><th id="~BEf" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="42909431-1bf1-809e-abea-f31abe493893" dir="ltr"><td id="i^~G" class="">中文名稱</td><td id="~BEf" class="">摺盒十二月</td></tr><tr id="42909431-1bf1-8067-a30f-c3c6fcb60349" dir="ltr"><td id="i^~G" class="">英文名稱</td><td id="~BEf" class="">12 Months of Origami Boxes</td></tr><tr id="42909431-1bf1-80c8-9de5-f3ffe26f7ea1" dir="ltr"><td id="i^~G" class="">副標題</td><td id="~BEf" class="">一月一盒・一紙一藝</td></tr><tr id="42909431-1bf1-8080-9ce8-efb2aa16ce7d" dir="ltr"><td id="i^~G" class="">設計類型</td><td id="~BEf" class="">主題式知識桌曆</td></tr><tr id="42909431-1bf1-8079-a505-c2e119fddf6c" dir="ltr"><td id="i^~G" class="">核心主題</td><td id="~BEf" class="">實用摺紙工藝</td></tr><tr id="42909431-1bf1-8003-a6dc-c756c2ab192c" dir="ltr"><td id="i^~G" class="">知識領域</td><td id="~BEf" class="">摺紙、紙材、數學、幾何</td></tr><tr id="42909431-1bf1-8015-bfc8-f0b1be82749b" dir="ltr"><td id="i^~G" class="">設計形式</td><td id="~BEf" class="">十二個月份系列化設計</td></tr><tr id="42909431-1bf1-8025-9645-d6106d783e6f" dir="ltr"><td id="i^~G" class="">延伸定位</td><td id="~BEf" class="">月曆摺紙工藝卡片</td></tr></tbody></table><h2 id="42909431-1bf1-801a-9cc6-fc700c259df2" class="" dir="auto"><strong>3. 五大核心設計元素</strong></h2><p id="42909431-1bf1-80a6-a643-d31eacd6e1bf" class="" dir="auto">桌曆的設計架構由五大元素組成。</p><p id="42909431-1bf1-80d9-b3cc-c8482ff8212b" class="" dir="auto"><strong>01｜主題圖像（Theme Image）</strong></p><p id="42909431-1bf1-802e-8d1e-e37ebf238740" class="" dir="auto">每月一款自行摺製的紙盒作品，呈現工藝美感與生活應用。</p><p id="42909431-1bf1-80d6-b110-cb96d2299159" class="" dir="auto">使用者行為：欣賞</p><p id="42909431-1bf1-80a1-bb32-cf521e2733f4" class="" dir="auto"><strong>02｜知識點（Knowledge）</strong></p><p id="42909431-1bf1-806a-9308-d72bcd47f27d" class="" dir="auto">紙盒名稱、摺線圖、紙材知識及數學幾何原理。</p><p id="42909431-1bf1-808f-89ca-f38b7877624a" class="" dir="auto">使用者行為：閱讀</p><p id="42909431-1bf1-8003-948e-d653305817a3" class="" dir="auto"><strong>03｜資料連結（Resource Link）</strong></p><p id="42909431-1bf1-80d3-af19-dbf0f7dfd146" class="" dir="auto">QR Code 連結摺線圖、教學影片與延伸學習資源。</p><p id="42909431-1bf1-808c-b9a5-e7e009c96efa" class="" dir="auto">使用者行為：探索</p><p id="42909431-1bf1-80f2-b13c-df747c267216" class="" dir="auto"><strong>04｜月曆（Calendar）</strong></p><p id="42909431-1bf1-8094-9bcc-e9d1df143d38" class="" dir="auto">月份、星期、日期與原創摺紙造型數字。</p><p id="42909431-1bf1-809c-b199-e072ab8a2423" class="" dir="auto">使用者行為：使用</p><p id="42909431-1bf1-80fc-94b1-d33d760cb3b0" class="" dir="auto"><strong>05｜相關節日（Related Events）</strong></p><p id="42909431-1bf1-8066-8cf3-d46a00b3b249" class="" dir="auto">摺紙與數學相關紀念日，直接標註於日期數字下方。</p><p id="42909431-1bf1-8096-a380-c299c7622323" class="" dir="auto">使用者行為：認識</p><h2 id="42909431-1bf1-8066-9104-ffbf826597ca" class="" dir="auto"><strong>4. 桌曆實體設計規格</strong></h2><p id="42909431-1bf1-800a-b082-d857c337bf49" class="" dir="auto">經過橫式、直式、單面及雙面等不同版面設計的討論，最終確立以下設計方向。</p><table id="42909431-1bf1-8026-aaea-d1c63b69c3f3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-8067-aa3c-dc834c66713b" dir="ltr"><th id="[E^a" class="simple-table-header-color simple-table-header">項目</th><th id="MKGv" class="simple-table-header-color simple-table-header">最終設計規格</th></tr></thead><tbody><tr id="42909431-1bf1-80e0-a15f-e39bdbcf3eb1" dir="ltr"><td id="[E^a" class="">紙張尺寸</td><td id="MKGv" class="">A5</td></tr><tr id="42909431-1bf1-802d-9dc6-c2198ae663ed" dir="ltr"><td id="[E^a" class="">實際尺寸</td><td id="MKGv" class="">210 × 148 mm</td></tr><tr id="42909431-1bf1-80a1-9128-cec87d6d1229" dir="ltr"><td id="[E^a" class="">版面方向</td><td id="MKGv" class="">橫式 Landscape</td></tr><tr id="42909431-1bf1-80a4-b606-f05578f24edc" dir="ltr"><td id="[E^a" class="">長寬比例</td><td id="MKGv" class="">約 1.414：1</td></tr><tr id="42909431-1bf1-80b3-8a92-d5786ca256be" dir="ltr"><td id="[E^a" class="">裝訂位置</td><td id="MKGv" class="">上方長邊</td></tr><tr id="42909431-1bf1-808d-ac32-c514432b1506" dir="ltr"><td id="[E^a" class="">裝訂方式</td><td id="MKGv" class="">可開合式活頁環</td></tr><tr id="42909431-1bf1-80ba-b66f-d28368c1e8f1" dir="ltr"><td id="[E^a" class="">印刷方式</td><td id="MKGv" class="">正反雙面印刷</td></tr><tr id="42909431-1bf1-803e-890f-c034c101decb" dir="ltr"><td id="[E^a" class="">月份數量</td><td id="MKGv" class="">12 個月份</td></tr><tr id="42909431-1bf1-8030-a0af-e88756c4a22b" dir="ltr"><td id="[E^a" class="">每月設計</td><td id="MKGv" class="">正面與背面各一款</td></tr><tr id="42909431-1bf1-801b-ab51-f4422d908006" dir="ltr"><td id="[E^a" class="">設計圖像數量</td><td id="MKGv" class="">共 24 張獨立圖像</td></tr><tr id="42909431-1bf1-802a-9182-e3eeb1d62268" dir="ltr"><td id="[E^a" class="">印刷解析度</td><td id="MKGv" class="">300 dpi</td></tr><tr id="42909431-1bf1-8049-a30e-dfecf1eabe78" dir="ltr"><td id="[E^a" class="">單面圖像尺寸</td><td id="MKGv" class="">約 2480 × 1748 px</td></tr><tr id="42909431-1bf1-80be-bcf2-e7c32f406c57" dir="ltr"><td id="[E^a" class="">印刷出血</td><td id="MKGv" class="">四周各 3 mm</td></tr><tr id="42909431-1bf1-80c6-b843-d2bfaee26769" dir="ltr"><td id="[E^a" class="">含出血尺寸</td><td id="MKGv" class="">216 × 154 mm</td></tr><tr id="42909431-1bf1-804c-bf73-c5563ffd6a57" dir="ltr"><td id="[E^a" class="">建議紙材</td><td id="MKGv" class="">250～300 g/m² 美術紙</td></tr><tr id="42909431-1bf1-80b5-822c-f3f48d562671" dir="ltr"><td id="[E^a" class="">桌曆底座</td><td id="MKGv" class="">三角形厚紙板支架</td></tr></tbody></table><p id="42909431-1bf1-80bb-b28e-f8b884fc9346" class="" dir="auto">封面、封底及額外的紙材實作卡另行規劃，不計入上述 24 張月份設計圖像。</p><h2 id="42909431-1bf1-8029-90ef-c6b84e763b84" class="" dir="auto"><strong>5. 正反面設計架構</strong></h2><p id="42909431-1bf1-80f6-9aaf-ff3b67c07cdc" class="" dir="auto">每個月份將原本集中於單面的資訊拆分為正面與背面，降低資訊密度，提升作品圖像及知識內容的閱讀品質。</p><p id="42909431-1bf1-8084-a790-da350e7555e9" class="" dir="auto"><strong>正面｜月曆面</strong></p><p id="42909431-1bf1-8052-a6de-f95ba35ac3d0" class="" dir="auto">主題圖像＋日期＋相關節日</p><p id="42909431-1bf1-8069-816c-f12542f00460" class="" dir="auto"><strong>背面｜知識與延伸面</strong></p><p id="42909431-1bf1-804e-98cf-d0e1e59f8b42" class="" dir="auto">作品＋摺線圖＋數學＋紙材＋連結＋應用最終版面架構示意：兩張獨立 A5 橫式設計，上方長邊活頁裝訂。</p><h3 id="42909431-1bf1-809c-9f19-eecb6ece3469" class="" dir="auto"><strong>5.1 正面：月曆面</strong></h3><p id="42909431-1bf1-803e-af97-c1962f23ed6d" class="" dir="auto">主要功能為日常日期查閱及作品欣賞。</p><table id="42909431-1bf1-806c-a162-f096e0503d3a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-8065-b658-e374873bf514" dir="ltr"><th id="lTOG" class="simple-table-header-color simple-table-header">設計項目</th><th id="YDpz" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="42909431-1bf1-8094-aaad-c29a0fbf7a23" dir="ltr"><td id="lTOG" class="">系列名稱</td><td id="YDpz" class="">摺盒十二月</td></tr><tr id="42909431-1bf1-808e-805f-d1bdbadfefe4" dir="ltr"><td id="lTOG" class="">年份</td><td id="YDpz" class="">西元及民國年份</td></tr><tr id="42909431-1bf1-80f9-b779-fb40f6aae019" dir="ltr"><td id="lTOG" class="">月份</td><td id="YDpz" class="">中文及英文月份</td></tr><tr id="42909431-1bf1-80ab-bdae-d1e551bfe3d4" dir="ltr"><td id="lTOG" class="">主題圖像</td><td id="YDpz" class="">當月紙盒作品攝影</td></tr><tr id="42909431-1bf1-80ec-b8c6-dab98c2417e0" dir="ltr"><td id="lTOG" class="">作品名稱</td><td id="YDpz" class="">中文及英文名稱</td></tr><tr id="42909431-1bf1-8008-a428-f3a7bd9da2f0" dir="ltr"><td id="lTOG" class="">月曆</td><td id="YDpz" class="">星期及日期</td></tr><tr id="42909431-1bf1-8009-9cd1-e0fe5d17afae" dir="ltr"><td id="lTOG" class="">日期字體</td><td id="YDpz" class="">摺紙造型數字</td></tr><tr id="42909431-1bf1-80c5-82ff-e7f2bafeb86d" dir="ltr"><td id="lTOG" class="">相關節日</td><td id="YDpz" class="">標註於日期數字下方</td></tr></tbody></table><p id="42909431-1bf1-80eb-82cc-d45afcaf7fbb" class="" dir="auto">正面應以月曆及主題圖像為主要視覺，不再放入大量紙材說明、摺線圖及數學知識。</p><h3 id="42909431-1bf1-8094-99bb-e4791bdd51a2" class="" dir="auto"><strong>5.2 背面：知識與延伸面</strong></h3><p id="42909431-1bf1-80f0-be61-f5117a5bd47c" class="" dir="auto">主要功能為工藝知識傳遞、學習及實作。</p><table id="42909431-1bf1-806f-bb5a-cb18d5bf0c77" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-8062-8e39-dc8a779929b6" dir="ltr"><th id="&gt;@ea" class="simple-table-header-color simple-table-header">設計項目</th><th id="Mgu;" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="42909431-1bf1-8071-878e-ea620be3218d" dir="ltr"><td id="&gt;@ea" class="">作品介紹</td><td id="Mgu;" class="">紙盒名稱、造型特色、實用功能</td></tr><tr id="42909431-1bf1-801b-bb5a-d388fe500db0" dir="ltr"><td id="&gt;@ea" class="">作品圖像</td><td id="Mgu;" class="">不同角度、開合狀態及細節攝影</td></tr><tr id="42909431-1bf1-801d-b05f-f98084d704f7" dir="ltr"><td id="&gt;@ea" class="">摺線圖</td><td id="Mgu;" class="">山摺線、谷摺線及必要圖例</td></tr><tr id="42909431-1bf1-80a6-a24b-f7be74e00b57" dir="ltr"><td id="&gt;@ea" class="">數學知識</td><td id="Mgu;" class="">幾何、對稱、比例、角度及結構</td></tr><tr id="42909431-1bf1-8040-870f-e568e3b768a3" dir="ltr"><td id="&gt;@ea" class="">紙材知識</td><td id="Mgu;" class="">紙材名稱、質感、特性、克重及適用性</td></tr><tr id="42909431-1bf1-8086-bc7f-fec49f527e7a" dir="ltr"><td id="&gt;@ea" class="">資料連結</td><td id="Mgu;" class="">QR Code、摺線圖 PDF、教學影片</td></tr><tr id="42909431-1bf1-80cf-980e-f9ec8ff38964" dir="ltr"><td id="&gt;@ea" class="">延伸應用</td><td id="Mgu;" class="">不同紙材、尺寸、配色及生活應用</td></tr></tbody></table><p id="42909431-1bf1-80c3-8b15-c1ccacc63aed" class="" dir="auto">背面可以視為一張獨立的摺紙工藝知識卡，即使脫離月曆，仍然具有閱讀與收藏價值。</p><h2 id="42909431-1bf1-8065-93c2-f56231cbf7c8" class="" dir="auto"><strong>6. 十二個月份的系列規劃</strong></h2><p id="42909431-1bf1-8093-bb46-ea559f6e903e" class="" dir="auto">以六大紙盒造型分類為基礎，每一類安排兩個月份，建立具有系統性的摺紙工藝系列。</p><table id="42909431-1bf1-8012-bfd2-dcac9ce04162" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-8042-bff6-e4bdc91cc1dd" dir="ltr"><th id="KVSV" class="simple-table-header-color simple-table-header">月份</th><th id="]S]z" class="simple-table-header-color simple-table-header">紙盒分類</th><th id="x[bR" class="simple-table-header-color simple-table-header">作品名稱（暫定）</th><th id="&lt;Kf?" class="simple-table-header-color simple-table-header">紙材知識</th><th id="[Fne" class="simple-table-header-color simple-table-header">數學知識</th><th id="|UxV" class="simple-table-header-color simple-table-header">主題色</th></tr></thead><tbody><tr id="42909431-1bf1-8053-807e-ded8309de279" dir="ltr"><td id="KVSV" class="">01</td><td id="]S]z" class="">四方盒</td><td id="x[bR" class="">基礎四方盒</td><td id="&lt;Kf?" class="">單面色紙</td><td id="[Fne" class="">正方形與垂直</td><td id="|UxV" class="">米白</td></tr><tr id="42909431-1bf1-804b-a55b-ee5d40c0eed6" dir="ltr"><td id="KVSV" class="">02</td><td id="]S]z" class="">四方盒</td><td id="x[bR" class="">有蓋四方盒</td><td id="&lt;Kf?" class="">雙面色紙</td><td id="[Fne" class="">鏡射對稱</td><td id="|UxV" class="">珊瑚紅</td></tr><tr id="42909431-1bf1-8007-bd7b-e01dd70a0537" dir="ltr"><td id="KVSV" class="">03</td><td id="]S]z" class="">多邊形盒</td><td id="x[bR" class="">六角盒</td><td id="&lt;Kf?" class="">日本和紙</td><td id="[Fne" class="">正六邊形</td><td id="|UxV" class="">嫩綠</td></tr><tr id="42909431-1bf1-8056-8511-e0ef75d2023a" dir="ltr"><td id="KVSV" class="">04</td><td id="]S]z" class="">多邊形盒</td><td id="x[bR" class="">八角盒</td><td id="&lt;Kf?" class="">雲龍紙</td><td id="[Fne" class="">內角與外角</td><td id="|UxV" class="">淡藍</td></tr><tr id="42909431-1bf1-809f-af99-e9ae8d5d09b7" dir="ltr"><td id="KVSV" class="">05</td><td id="]S]z" class="">花形盒</td><td id="x[bR" class="">櫻花盒</td><td id="&lt;Kf?" class="">印花紙</td><td id="[Fne" class="">放射對稱</td><td id="|UxV" class="">粉紫</td></tr><tr id="42909431-1bf1-80f3-a92e-f37f272bd3e1" dir="ltr"><td id="KVSV" class="">06</td><td id="]S]z" class="">花形盒</td><td id="x[bR" class="">蓮花盒</td><td id="&lt;Kf?" class="">棉紙</td><td id="[Fne" class="">旋轉對稱</td><td id="|UxV" class="">草綠</td></tr><tr id="42909431-1bf1-80b6-bd5c-ed1969a43528" dir="ltr"><td id="KVSV" class="">07</td><td id="]S]z" class="">長方盒</td><td id="x[bR" class="">長方收納盒</td><td id="&lt;Kf?" class="">牛皮紙</td><td id="[Fne" class="">長寬比例</td><td id="|UxV" class="">原木色</td></tr><tr id="42909431-1bf1-8005-bd89-dbebe9ada593" dir="ltr"><td id="KVSV" class="">08</td><td id="]S]z" class="">長方盒</td><td id="x[bR" class="">分隔收納盒</td><td id="&lt;Kf?" class="">丹迪紙</td><td id="[Fne" class="">面積與體積</td><td id="|UxV" class="">海藍</td></tr><tr id="42909431-1bf1-804d-b8c8-c13cad419aef" dir="ltr"><td id="KVSV" class="">09</td><td id="]S]z" class="">碗形盒</td><td id="x[bR" class="">多角碗形盒</td><td id="&lt;Kf?" class="">再生紙</td><td id="[Fne" class="">平面與立體轉換</td><td id="|UxV" class="">土黃</td></tr><tr id="42909431-1bf1-80cc-804d-c3385fd904b8" dir="ltr"><td id="KVSV" class="">10</td><td id="]S]z" class="">碗形盒</td><td id="x[bR" class="">南瓜禮物盒</td><td id="&lt;Kf?" class="">紋理美術紙</td><td id="[Fne" class="">多邊形與放射對稱</td><td id="|UxV" class="">橘黃</td></tr><tr id="42909431-1bf1-800c-b4a7-de5f4b4123b6" dir="ltr"><td id="KVSV" class="">11</td><td id="]S]z" class="">螺旋盒</td><td id="x[bR" class="">四角螺旋盒</td><td id="&lt;Kf?" class="">珠光紙</td><td id="[Fne" class="">旋轉角度</td><td id="|UxV" class="">紫灰</td></tr><tr id="42909431-1bf1-801f-937c-f232ac8986f0" dir="ltr"><td id="KVSV" class="">12</td><td id="]S]z" class="">螺旋盒</td><td id="x[bR" class="">花瓣螺旋禮物盒</td><td id="&lt;Kf?" class="">金銀箔紙</td><td id="[Fne" class="">螺旋幾何</td><td id="|UxV" class="">紅綠金</td></tr></tbody></table><p id="42909431-1bf1-80a7-9493-f208c30c6993" class="" dir="auto">以上為系列規劃範例，正式作品仍以自行摺製的實體紙盒為準。</p><h2 id="42909431-1bf1-80ca-9ed8-e508eab25d5f" class="" dir="auto"><strong>7. 摺紙造型數字設計</strong></h2><p id="42909431-1bf1-80f9-8a62-caf9978b7218" class="" dir="auto">數字字體本身也是整套桌曆的重要視覺識別元素。</p><h3 id="42909431-1bf1-8006-8d7c-caf48f33d364" class="" dir="auto"><strong>設計原則</strong></h3><ul id="42909431-1bf1-8080-8ae5-d074931080e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自行設計 0～9 共十個摺紙造型數字。</li></ul><ul id="42909431-1bf1-8019-8d25-ebf184cc7765" class="bulleted-list" dir="auto"><li style="list-style-type:disc">採用一致寬度的紙條進行造型設計。</li></ul><ul id="42909431-1bf1-80dc-b6e7-e1dad7d5ee22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過摺疊角度形成不同數字。</li></ul><ul id="42909431-1bf1-8001-8447-fb49c839b1ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用紙張正反面的色差呈現立體感。</li></ul><ul id="42909431-1bf1-808b-9da5-d6f16b825a31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">實際摺製、攝影或轉換為 SVG 向量圖形。</li></ul><ul id="42909431-1bf1-8053-a4ee-de22c94600f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月份數字採用大型立體摺紙造型。</li></ul><ul id="42909431-1bf1-80ca-8373-e25d7d1ac4ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期數字採用簡化摺紙造型，維持閱讀辨識度。</li></ul><ul id="42909431-1bf1-80a4-a983-c779901ffa76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">依照十二個月份的主題色調整數字配色。</li></ul><ul id="42909431-1bf1-804b-b467-c15da679b446" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立可重複使用的摺紙數字素材庫。</li></ul><h2 id="42909431-1bf1-806b-a4f8-f1d8d9bfd443" class="" dir="auto"><strong>8. 摺紙與數學相關節日</strong></h2><p id="42909431-1bf1-80eb-bede-d0974bb893ef" class="" dir="auto">相關節日不另外設置獨立區塊，而是直接標註在月曆日期數字的下方。</p><p id="42909431-1bf1-8084-a0eb-cfa1336ff5d3" class="" dir="auto">以摺紙、數學、幾何及相關工藝文化的紀念日為主要收錄對象。</p><table id="42909431-1bf1-803f-ba01-ecb800390eef" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-804f-a84a-e4cb93d743a5" dir="ltr"><th id="auu_" class="simple-table-header-color simple-table-header">日期</th><th id="&gt;&lt;dS" class="simple-table-header-color simple-table-header">紀念日</th><th id="cR[N" class="simple-table-header-color simple-table-header">英文名稱</th><th id="ECxE" class="simple-table-header-color simple-table-header">關聯性</th></tr></thead><tbody><tr id="42909431-1bf1-80ac-bfa5-fe9bc255d25c" dir="ltr"><td id="auu_" class="">3/14</td><td id="&gt;&lt;dS" class="">國際數學日、圓周率日</td><td id="cR[N" class="">International Day of Mathematics / Pi Day</td><td id="ECxE" class="">數學與幾何</td></tr><tr id="42909431-1bf1-8094-b523-c959f5d261d2" dir="ltr"><td id="auu_" class="">3/18</td><td id="&gt;&lt;dS" class="">全球回收日</td><td id="cR[N" class="">Global Recycling Day</td><td id="ECxE" class="">紙材再利用</td></tr><tr id="42909431-1bf1-80af-9777-f033600e52cd" dir="ltr"><td id="auu_" class="">4/15</td><td id="&gt;&lt;dS" class="">世界藝術日</td><td id="cR[N" class="">World Art Day</td><td id="ECxE" class="">摺紙藝術</td></tr><tr id="42909431-1bf1-80c1-8879-db26fa032395" dir="ltr"><td id="auu_" class="">4/27</td><td id="&gt;&lt;dS" class="">國際設計日</td><td id="cR[N" class="">International Design Day</td><td id="ECxE" class="">紙盒設計</td></tr><tr id="42909431-1bf1-809f-ac98-e92cd3f3f9db" dir="ltr"><td id="auu_" class="">6/28</td><td id="&gt;&lt;dS" class="">Tau 日</td><td id="cR[N" class="">Tau Day</td><td id="ECxE" class="">圓與角度</td></tr><tr id="42909431-1bf1-80dc-9e04-fb2d8755c585" dir="ltr"><td id="auu_" class="">7/22</td><td id="&gt;&lt;dS" class="">圓周率近似值日</td><td id="cR[N" class="">Pi Approximation Day</td><td id="ECxE" class="">圓周率</td></tr><tr id="42909431-1bf1-80ab-b0c0-c86b3bf0308a" dir="ltr"><td id="auu_" class="">9/21</td><td id="&gt;&lt;dS" class="">國際和平日</td><td id="cR[N" class="">International Day of Peace</td><td id="ECxE" class="">紙鶴文化</td></tr><tr id="42909431-1bf1-805c-98f5-db842f6d87e3" dir="ltr"><td id="auu_" class="">10/24</td><td id="&gt;&lt;dS" class="">世界摺紙活動開始日</td><td id="cR[N" class="">World Origami Days Begins</td><td id="ECxE" class="">摺紙推廣</td></tr><tr id="42909431-1bf1-80a7-ac77-ee0d23bd0c49" dir="ltr"><td id="auu_" class="">11/11</td><td id="&gt;&lt;dS" class="">日本摺紙日</td><td id="cR[N" class="">Origami Day</td><td id="ECxE" class="">摺紙工藝</td></tr><tr id="42909431-1bf1-80d5-a0cc-e01d23ee1cb0" dir="ltr"><td id="auu_" class="">11/23</td><td id="&gt;&lt;dS" class="">費波那契日</td><td id="cR[N" class="">Fibonacci Day</td><td id="ECxE" class="">數列與螺旋</td></tr><tr id="42909431-1bf1-80b8-944a-ecf8d19635a1" dir="ltr"><td id="auu_" class="">12/22</td><td id="&gt;&lt;dS" class="">印度國家數學日</td><td id="cR[N" class="">National Mathematics Day</td><td id="ECxE" class="">數學文化</td></tr></tbody></table><p id="42909431-1bf1-8097-b578-ca7a6a298f9f" class="" dir="auto">上述為候選紀念日，包含正式紀念日及民間趣味節日，正式出版前應逐一核實。</p><h3 id="42909431-1bf1-8068-8d12-ccf91143a25f" class="" dir="auto"><strong>日期標註方式</strong></h3><p id="42909431-1bf1-804d-86d6-f9489854475b" class="" dir="auto">3 月</p><p id="42909431-1bf1-80b5-b3bd-f3fdc2af1431" class="" dir="auto">國際數學日</p><p id="42909431-1bf1-801e-a98e-f609a4f115ec" class="" dir="auto">10 月</p><p id="42909431-1bf1-80ab-94b5-d216d28ae3b4" class="" dir="auto">世界摺紙活動開始日</p><p id="42909431-1bf1-8013-8dd9-db0acc7adb1e" class="" dir="auto">11 月</p><p id="42909431-1bf1-8099-ace8-f4baa14c79d1" class="" dir="auto">日本摺紙日</p><p id="42909431-1bf1-803e-af6e-ea8985000ae7" class="" dir="auto">11 月</p><p id="42909431-1bf1-80c3-8332-df10d60eb8de" class="" dir="auto">費波那契日</p><p id="42909431-1bf1-807b-88b5-c0dc5c3a1e2d" class="" dir="auto">摺紙造型日期數字與下方紀念日標註示意</p><p id="42909431-1bf1-80aa-b5ed-c0553c7dbeb8" class="" dir="auto">不必為了讓每個月份都有相關節日，而刻意加入關聯性較低的紀念日。</p><h2 id="42909431-1bf1-80b7-b824-dfac710fbc0f" class="" dir="auto"><strong>9. 紙材知識設計</strong></h2><p id="42909431-1bf1-805f-8084-fcf66120abdc" class="" dir="auto">每個月份介紹一種適合摺紙的紙材，建立十二個月份的紙材知識系列。</p><p id="42909431-1bf1-80a4-9251-f8ebc80d8de1" class="" dir="auto">每種紙材採用一致的資訊架構：</p><table id="42909431-1bf1-8088-ae47-f7d30dedb963" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-80f2-a07f-e57354e7fc48" dir="ltr"><th id="L~pI" class="simple-table-header-color simple-table-header">知識項目</th><th id="{CwF" class="simple-table-header-color simple-table-header">說明</th></tr></thead><tbody><tr id="42909431-1bf1-80b8-b9a1-e7e711c1ceb6" dir="ltr"><td id="L~pI" class="">紙材名稱</td><td id="{CwF" class="">中文及英文名稱</td></tr><tr id="42909431-1bf1-80e5-8514-fccb7c48e971" dir="ltr"><td id="L~pI" class="">紙材圖像</td><td id="{CwF" class="">實際紙張與表面紋理</td></tr><tr id="42909431-1bf1-80df-ac05-ed62ed3d41ea" dir="ltr"><td id="L~pI" class="">材質特性</td><td id="{CwF" class="">纖維、厚度、韌性、挺度</td></tr><tr id="42909431-1bf1-80a6-8953-e893edb7a80c" dir="ltr"><td id="L~pI" class="">紙張克重</td><td id="{CwF" class="">g/m²</td></tr><tr id="42909431-1bf1-8044-bfef-dd98582179f7" dir="ltr"><td id="L~pI" class="">摺製特性</td><td id="{CwF" class="">摺痕、定型性、耐摺性</td></tr><tr id="42909431-1bf1-8098-832b-f3a5c037653f" dir="ltr"><td id="L~pI" class="">適用作品</td><td id="{CwF" class="">適合的紙盒造型</td></tr><tr id="42909431-1bf1-8019-b083-f024adb86d96" dir="ltr"><td id="L~pI" class="">取得方式</td><td id="{CwF" class="">紙材來源及選購建議</td></tr><tr id="42909431-1bf1-8066-8a92-e6357ffe3332" dir="ltr"><td id="L~pI" class="">延伸實驗</td><td id="{CwF" class="">不同克重與紙材的摺製比較</td></tr></tbody></table><p id="42909431-1bf1-80ce-af4a-fd2045cb796b" class="" dir="auto">透過一致的知識架構，讓使用者能夠比較不同紙材的特性，而不是只認識紙材名稱。</p><h2 id="42909431-1bf1-8061-9397-eedbe34b545b" class="" dir="auto"><strong>10. 摺紙與數學幾何知識</strong></h2><p id="42909431-1bf1-80d7-9452-cfc1d954d84b" class="" dir="auto">將紙盒造型與數學原理相互連結，讓摺紙工藝成為認識數學幾何的媒介。</p><table id="42909431-1bf1-8092-9870-c56a59537a0a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-806f-a08f-f0048d671a67" dir="ltr"><th id="m\^n" class="simple-table-header-color simple-table-header">數學知識</th><th id="TyGX" class="simple-table-header-color simple-table-header">摺紙工藝應用</th></tr></thead><tbody><tr id="42909431-1bf1-80d3-811d-e9cc550226ac" dir="ltr"><td id="m\^n" class="">正多邊形</td><td id="TyGX" class="">多邊形紙盒底部</td></tr><tr id="42909431-1bf1-809f-9f4f-cb899cfcfb04" dir="ltr"><td id="m\^n" class="">平行與垂直</td><td id="TyGX" class="">四方盒結構</td></tr><tr id="42909431-1bf1-80ea-9115-cdbb7b4c6dd0" dir="ltr"><td id="m\^n" class="">鏡射對稱</td><td id="TyGX" class="">左右對稱的摺紙造型</td></tr><tr id="42909431-1bf1-8084-9b3b-e27c510ac3a1" dir="ltr"><td id="m\^n" class="">旋轉對稱</td><td id="TyGX" class="">花形盒及螺旋盒</td></tr><tr id="42909431-1bf1-8006-9d2c-d9292c905b39" dir="ltr"><td id="m\^n" class="">放射對稱</td><td id="TyGX" class="">多瓣花形紙盒</td></tr><tr id="42909431-1bf1-80a9-bcaf-c7f19604201b" dir="ltr"><td id="m\^n" class="">角度計算</td><td id="TyGX" class="">多邊形摺線設計</td></tr><tr id="42909431-1bf1-8055-a1fd-c416b8fd5b9b" dir="ltr"><td id="m\^n" class="">長寬比例</td><td id="TyGX" class="">長方形收納盒</td></tr><tr id="42909431-1bf1-8059-b285-ff7ba8f35501" dir="ltr"><td id="m\^n" class="">面積與體積</td><td id="TyGX" class="">紙材尺寸與紙盒容量</td></tr><tr id="42909431-1bf1-8066-a1bd-ffdee3311abd" dir="ltr"><td id="m\^n" class="">平面與立體</td><td id="TyGX" class="">摺線圖與立體紙盒的轉換</td></tr><tr id="42909431-1bf1-80bd-9b88-f6f5f8e2c9d4" dir="ltr"><td id="m\^n" class="">螺旋幾何</td><td id="TyGX" class="">旋轉式紙盒及盒蓋</td></tr></tbody></table><p id="42909431-1bf1-80ae-833b-c7fabb9bda43" class="" dir="auto">數學知識應以實際作品的結構為依據，搭配簡單的幾何示意圖及公式。</p><h2 id="42909431-1bf1-80ca-801c-fedfaf1d18b2" class="" dir="auto"><strong>11. QR Code 與數位學習資源</strong></h2><p id="42909431-1bf1-806b-ab22-c9379ce4c791" class="" dir="auto">每個月份設置一個專屬 QR Code，連結至該月份的紙盒作品網頁。</p><p id="42909431-1bf1-8081-a4b8-fd3d769998c6" class="" dir="auto"><strong>實體桌曆工藝卡</strong></p><p id="42909431-1bf1-80fa-bcf7-d359799cb731" class="" dir="auto">作品圖像・知識點・摺線圖</p><p id="42909431-1bf1-806d-b226-c9d6f03ba1d1" class="" dir="auto"><strong>掃描 QR Code</strong></p><p id="42909431-1bf1-8039-a40b-d5a2e9624819" class="" dir="auto"><strong>當月作品專屬網頁</strong></p><p id="42909431-1bf1-80a3-85b1-f90ad36b657e" class="" dir="auto">摺線圖 PDF・教學影片・作品介紹</p><p id="42909431-1bf1-800e-bee1-ea0496e2429d" class="" dir="auto"><strong>動手實作</strong></p><p id="42909431-1bf1-8028-9234-ca9ba52b84ed" class="" dir="auto">紙材選擇・摺製作品・造型變化</p><p id="42909431-1bf1-80de-83ca-fedddfa57a49" class="" dir="auto"><strong>作品分享與交流</strong></p><p id="42909431-1bf1-808c-be17-c48cac3754d4" class="" dir="auto">大家一起來盒作</p><p id="42909431-1bf1-8044-b44a-c2f02775f446" class="" dir="auto">建議 QR Code 連結至作品專屬網頁，而不是直接連結 PDF，以便未來持續更新及擴充內容。</p><h2 id="42909431-1bf1-8073-b659-edf60b1ec159" class="" dir="auto"><strong>12. 紙材實作卡的延伸設計</strong></h2><p id="42909431-1bf1-80a2-bcd4-c701700018b5" class="" dir="auto">除了十二張雙面月曆卡，也可以額外加入十二份紙材實作卡。</p><ul id="42909431-1bf1-80ed-b8a0-ff5c1cb78fb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每月提供當月介紹的實際紙材。</li></ul><ul id="42909431-1bf1-807a-bb3b-ddf5bcdad561" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙材可以取下並直接進行摺製。</li></ul><ul id="42909431-1bf1-807a-a060-d15065c49d8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供預印摺線或空白紙材兩種形式。</li></ul><ul id="42909431-1bf1-80fc-8a5c-fb2900a22dbe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">掃描 QR Code 取得完整摺製教學。</li></ul><ul id="42909431-1bf1-809b-b22e-d39a072ea4ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一年可以完成十二件不同的紙盒作品。</li></ul><ul id="42909431-1bf1-801b-92ac-ea1c6cdc4458" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月曆卡保留作為工藝知識收藏。</li></ul><p id="42909431-1bf1-8018-b1de-f859e2dd1e89" class="" dir="auto">考量 A5 紙張短邊只有 148 mm，較大型紙盒所需的紙材可以採用摺疊夾頁或紙袋收納方式提供。</p><h2 id="42909431-1bf1-8064-9062-e119be81a56e" class="" dir="auto"><strong>13. 每月活動延伸：大家一起來盒作</strong></h2><p id="42909431-1bf1-8005-975e-f152b57cf4ef" class="" dir="auto">將桌曆與實體摺紙工藝推廣活動相互結合。</p><p id="42909431-1bf1-80db-8007-d04a957e7643" class="" dir="auto">活動名稱：<strong>大家一起來盒作</strong></p><p id="42909431-1bf1-8068-9433-e595b39fd518" class="" dir="auto">每個月舉辦一次紙盒工藝分享會，依照當月紙盒造型及紙材主題進行創作、實作與交流。</p><p id="42909431-1bf1-801c-9a6c-d85f1e885177" class="" dir="auto">透過每月一次的活動，形成持續一整年的工藝學習計畫，讓桌曆同時成為活動指引、學習教材及作品收藏媒介。</p><h2 id="42909431-1bf1-80b8-8fe4-cac0f08b1d8e" class="" dir="auto"><strong>14. 視覺傳達設計風格</strong></h2><table id="42909431-1bf1-8016-a08a-ff3407b5abeb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-802d-8cb3-fa65f78ad2a9" dir="ltr"><th id="YDra" class="simple-table-header-color simple-table-header">設計項目</th><th id="QtXY" class="simple-table-header-color simple-table-header">設計方向</th></tr></thead><tbody><tr id="42909431-1bf1-801b-b043-ead43699634a" dir="ltr"><td id="YDra" class="">整體風格</td><td id="QtXY" class="">自然工藝風、紙材質感、日式工藝美學</td></tr><tr id="42909431-1bf1-8014-9fb8-db163617c0f6" dir="ltr"><td id="YDra" class="">版面設計</td><td id="QtXY" class="">系列化網格系統</td></tr><tr id="42909431-1bf1-80b9-8b0b-db8781e176aa" dir="ltr"><td id="YDra" class="">主題圖像</td><td id="QtXY" class="">實體紙盒作品攝影</td></tr><tr id="42909431-1bf1-8059-960c-e1f7073eae23" dir="ltr"><td id="YDra" class="">色彩設計</td><td id="QtXY" class="">每月獨立主題色，全年保持一致的色彩系統</td></tr><tr id="42909431-1bf1-80d1-992d-e9d37ec72d4c" dir="ltr"><td id="YDra" class="">數字字體</td><td id="QtXY" class="">原創摺紙造型</td></tr><tr id="42909431-1bf1-80c4-9523-fe19c8d93291" dir="ltr"><td id="YDra" class="">內文字體</td><td id="QtXY" class="">簡潔易讀的中文字型</td></tr><tr id="42909431-1bf1-8085-b70a-f1d52968da8f" dir="ltr"><td id="YDra" class="">背景</td><td id="QtXY" class="">米白色、自然紙張紋理</td></tr><tr id="42909431-1bf1-8094-b47f-cd9c05ee0ab9" dir="ltr"><td id="YDra" class="">知識圖像</td><td id="QtXY" class="">幾何線稿、摺線圖、紙材攝影</td></tr><tr id="42909431-1bf1-8009-8102-ff6f29616347" dir="ltr"><td id="YDra" class="">裝飾元素</td><td id="QtXY" class="">摺紙造型、紙張拼貼、幾何圖形</td></tr><tr id="42909431-1bf1-80ea-b24c-ef68b87d6576" dir="ltr"><td id="YDra" class="">資訊層級</td><td id="QtXY" class="">主題、次標題、知識內容、輔助資訊</td></tr></tbody></table><p id="42909431-1bf1-80ad-acf1-d9cefa13a1e5" class="" dir="auto">十二個月份應維持一致的版面架構、字體系統及資訊層級，透過作品、紙材、主題色與幾何圖形產生各月份的差異。</p><h2 id="42909431-1bf1-80ef-840c-e2c71d727483" class="" dir="auto"><strong>15. 設計製作流程</strong></h2><table id="42909431-1bf1-8092-a076-dc0d455cf983" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-8063-ae7a-e1756e6d2948" dir="ltr"><th id="bcAR" class="simple-table-header-color simple-table-header">階段</th><th id="IQAp" class="simple-table-header-color simple-table-header">工作內容</th></tr></thead><tbody><tr id="42909431-1bf1-80c4-9a41-cf2500a7dd69" dir="ltr"><td id="bcAR" class="">01 主題規劃</td><td id="IQAp" class="">確立十二個月份的作品分類</td></tr><tr id="42909431-1bf1-8061-b5e3-c2f55190a9b2" dir="ltr"><td id="bcAR" class="">02 工藝創作</td><td id="IQAp" class="">完成十二件實體紙盒</td></tr><tr id="42909431-1bf1-80e8-902c-d669fe5fe93e" dir="ltr"><td id="bcAR" class="">03 作品攝影</td><td id="IQAp" class="">拍攝作品、細節及使用情境</td></tr><tr id="42909431-1bf1-8072-92f0-f524b28171ff" dir="ltr"><td id="bcAR" class="">04 摺線圖製作</td><td id="IQAp" class="">繪製並實際驗證摺線圖</td></tr><tr id="42909431-1bf1-80f1-8c80-dafd3c61f017" dir="ltr"><td id="bcAR" class="">05 知識整理</td><td id="IQAp" class="">紙材知識及數學幾何內容</td></tr><tr id="42909431-1bf1-8042-9876-c61a0de1537d" dir="ltr"><td id="bcAR" class="">06 數字設計</td><td id="IQAp" class="">完成 0～9 摺紙造型數字</td></tr><tr id="42909431-1bf1-8057-a4e5-e2a0d04a133b" dir="ltr"><td id="bcAR" class="">07 日期整理</td><td id="IQAp" class="">月曆日期及相關紀念日</td></tr><tr id="42909431-1bf1-80d4-b002-d442e6dfc4c5" dir="ltr"><td id="bcAR" class="">08 數位資源</td><td id="IQAp" class="">建立網頁、PDF、影片及 QR Code</td></tr><tr id="42909431-1bf1-80de-9cb5-e05ddb76591a" dir="ltr"><td id="bcAR" class="">09 版面設計</td><td id="IQAp" class="">完成正反面設計模板</td></tr><tr id="42909431-1bf1-800f-9f4c-c6951640b9d8" dir="ltr"><td id="bcAR" class="">10 系列製作</td><td id="IQAp" class="">完成十二個月份共 24 張設計圖</td></tr><tr id="42909431-1bf1-809e-b94f-ce1508d8ed46" dir="ltr"><td id="bcAR" class="">11 實體打樣</td><td id="IQAp" class="">印刷、裝訂、閱讀與操作測試</td></tr><tr id="42909431-1bf1-8001-9534-e1d4e063a81d" dir="ltr"><td id="bcAR" class="">12 修正定稿</td><td id="IQAp" class="">完成正式印刷及展示版本</td></tr></tbody></table><h2 id="42909431-1bf1-8084-85e6-d5aa00477953" class="" dir="auto"><strong>16. AI 協作設計方式</strong></h2><p id="42909431-1bf1-8051-a886-c52b183f713d" class="" dir="auto">本次討論也形成一套透過 AI 協作進行視覺傳達設計的流程。</p><p id="42909431-1bf1-809f-9e88-cffb91b9c713" class="" dir="auto"><strong>需求描述 → 設計生成 → 檢視結果 → 調整條件 → 再次生成 → 實作驗證</strong></p><p id="42909431-1bf1-8001-ba7d-dbe6e499529e" class="" dir="auto">過程中依序調整了以下設計變因：</p><table id="42909431-1bf1-8039-ac89-ecd9a1acf28c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-80a4-a678-d34dd8a99312" dir="ltr"><th id="e{Ss" class="simple-table-header-color simple-table-header">設計變因</th><th id="?R{N" class="simple-table-header-color simple-table-header">討論過的選項</th><th id=":NgK" class="simple-table-header-color simple-table-header">最終選擇</th></tr></thead><tbody><tr id="42909431-1bf1-8069-a841-d76e0b0e7770" dir="ltr"><td id="e{Ss" class="">紙張尺寸</td><td id="?R{N" class="">A4、A5</td><td id=":NgK" class="">A5</td></tr><tr id="42909431-1bf1-80af-bce0-fe2b83f10a68" dir="ltr"><td id="e{Ss" class="">版面方向</td><td id="?R{N" class="">直式、橫式</td><td id=":NgK" class="">橫式</td></tr><tr id="42909431-1bf1-8026-adcb-f5e82a89449d" dir="ltr"><td id="e{Ss" class="">裝訂位置</td><td id="?R{N" class="">左側、上方</td><td id=":NgK" class="">上方長邊</td></tr><tr id="42909431-1bf1-8052-a520-f0018ee43bc0" dir="ltr"><td id="e{Ss" class="">印刷形式</td><td id="?R{N" class="">單面、雙面</td><td id=":NgK" class="">雙面</td></tr><tr id="42909431-1bf1-806d-b533-c87c7d633c58" dir="ltr"><td id="e{Ss" class="">資訊配置</td><td id="?R{N" class="">集中、分離</td><td id=":NgK" class="">正反面分離</td></tr><tr id="42909431-1bf1-80a5-9327-e9a55fff2a38" dir="ltr"><td id="e{Ss" class="">圖像輸出</td><td id="?R{N" class="">正反面合併、獨立圖像</td><td id=":NgK" class="">兩張獨立圖像</td></tr><tr id="42909431-1bf1-80bf-bca9-fd10b64efee3" dir="ltr"><td id="e{Ss" class="">節日位置</td><td id="?R{N" class="">獨立區塊、日期下方</td><td id=":NgK" class="">日期下方</td></tr><tr id="42909431-1bf1-805c-bfcc-c0e333606386" dir="ltr"><td id="e{Ss" class="">節日類型</td><td id="?R{N" class="">一般節日、主題節日</td><td id=":NgK" class="">摺紙與數學相關</td></tr><tr id="42909431-1bf1-802c-9287-e75b74e6c25f" dir="ltr"><td id="e{Ss" class="">正面定位</td><td id="?R{N" class="">綜合資訊、月曆</td><td id=":NgK" class="">月曆面</td></tr><tr id="42909431-1bf1-8011-be54-e8dc7d5963e4" dir="ltr"><td id="e{Ss" class="">背面定位</td><td id="?R{N" class="">綜合資訊、知識</td><td id=":NgK" class="">知識與延伸面</td></tr></tbody></table><p id="42909431-1bf1-8039-a51d-e533aca68d64" class="" dir="auto">AI 生成圖像主要用於設計提案及風格探索，正式設計仍須使用正確的日期、實際作品照片、經過驗證的摺線圖與有效的 QR Code。</p><h2 id="42909431-1bf1-807f-817c-d92835107506" class="" dir="auto"><strong>17. 主題式知識桌曆的通用設計模型</strong></h2><p id="42909431-1bf1-806d-8f4a-eb35ba489e45" class="" dir="auto">《摺盒十二月》所建立的五大元素，也可以延伸為視覺傳達設計課程的通用設計框架。</p><figure id="42909431-1bf1-80c8-98ff-dce56b1a51d5" class="image" data-notion-image="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/download.svg" dir="ltr"><a href="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/download.svg"><img style="width:624px" src="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/download.svg"/></a></figure><p id="42909431-1bf1-8045-bd04-c6556b4999f9" class="" dir="auto">Theme-based Knowledge Calendar</p><p id="42909431-1bf1-8052-839a-e036d98b5541" class="" dir="auto">例如臺灣山岳、植物生態、建築藝術、咖啡文化、傳統工藝、天文科學等主題，均可以採用相同的五元素架構，發展成十二個月份的系列設計。</p><h2 id="42909431-1bf1-800e-931f-ffbbc34c14d0" class="" dir="auto"><strong>18. 作品的核心價值</strong></h2><table id="42909431-1bf1-801d-891c-ca84d9a58e60" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42909431-1bf1-80a2-91c0-d371b9e9404e" dir="ltr"><th id="Xfa|" class="simple-table-header-color simple-table-header">核心價值</th><th id="kX`T" class="simple-table-header-color simple-table-header">具體呈現</th></tr></thead><tbody><tr id="42909431-1bf1-8051-a33d-ee499ec9aed9" dir="ltr"><td id="Xfa|" class="">工藝價值</td><td id="kX`T" class="">十二件自行摺製的紙盒</td></tr><tr id="42909431-1bf1-8078-b405-cc5f64535b93" dir="ltr"><td id="Xfa|" class="">視覺價值</td><td id="kX`T" class="">作品攝影、摺紙字體、系列化設計</td></tr><tr id="42909431-1bf1-8040-b7a2-c6e439df3a53" dir="ltr"><td id="Xfa|" class="">知識價值</td><td id="kX`T" class="">紙材、摺線及數學幾何</td></tr><tr id="42909431-1bf1-8056-a69f-d81c6fe5b79e" dir="ltr"><td id="Xfa|" class="">實用價值</td><td id="kX`T" class="">日常月曆及紙盒生活應用</td></tr><tr id="42909431-1bf1-8066-b7d2-d89c393129c7" dir="ltr"><td id="Xfa|" class="">教育價值</td><td id="kX`T" class="">閱讀、學習、實作及驗證</td></tr><tr id="42909431-1bf1-806f-9aea-ebb5c53d162d" dir="ltr"><td id="Xfa|" class="">數位價值</td><td id="kX`T" class="">QR Code 與線上學習資源</td></tr><tr id="42909431-1bf1-806f-812c-f948d3953b0e" dir="ltr"><td id="Xfa|" class="">收藏價值</td><td id="kX`T" class="">十二張雙面工藝知識卡</td></tr><tr id="42909431-1bf1-80e0-abdb-da256075e147" dir="ltr"><td id="Xfa|" class="">推廣價值</td><td id="kX`T" class="">每月摺紙工藝分享活動</td></tr></tbody></table><h2 id="42909431-1bf1-80fa-ac57-c5fb320c2f07" class="" dir="auto"><strong>19. 設計總結</strong></h2><p id="42909431-1bf1-80e5-9fd5-d4d3aec546be" class="" dir="auto">《摺盒十二月》並非單純以摺紙作品作為裝飾圖像的桌曆，而是以時間為架構，整合工藝、知識、設計、數位資源及生活實作的主題式知識桌曆。</p><p id="42909431-1bf1-8084-9bab-d649c5847aec" class="" dir="auto"><strong>一個月份、一件作品、一種紙材、一項數學知識、一次工藝實作。</strong></p><p id="42909431-1bf1-8063-b543-dcd1da02cbca" class="" dir="auto">當一年結束後，月曆的日期功能雖然結束，但紙盒作品、摺線圖、紙材知識、數學知識及工藝卡片仍然具有持續使用與收藏的價值。</p><h2 id="42909431-1bf1-80de-9604-d7ae377744ad" class="" dir="auto"><strong>20. Markdown 檔案下載</strong></h2><p id="42909431-1bf1-8078-9b0c-c802a54dd487" class="" dir="auto"><strong>摺盒十二月_設計企劃.md</strong></p><p id="42909431-1bf1-80fc-96e3-f00d6d2a028d" class="" dir="auto">UTF-8 Markdown 格式，可匯入 Notion、HackMD 或其他 Markdown 編輯器。</p><p id="42909431-1bf1-8018-9566-d7c49109316d" class="" dir="auto">下載 Markdown 彙總檔案</p><ul id="42909431-1bf1-80db-addf-d9de7b0c2bdd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">*後續正式製作注意事項：**目前生成的月曆圖像屬於設計示意稿，部分存在日期錯置、資訊重複、節日關聯性不足等問題。正式製作時，須以實際紙盒作品、正確的摺線圖、有效的 QR Code 及確認後的出版年份重新排版，並完成十二個月份共 24 張正反面設計。</li></ul><h2 id="42909431-1bf1-80d7-af41-cb4deea98148" class="" dir="auto">圖卡</h2><figure id="42909431-1bf1-807c-98c2-d9bc68afe1ee" class="image" data-notion-image="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E4%B8%BB%E9%A1%8C%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E7%B8%BD%E8%A6%BD.png" dir="ltr"><a href="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E4%B8%BB%E9%A1%8C%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E7%B8%BD%E8%A6%BD.png"><img style="width:703.9874877929688px" src="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E4%B8%BB%E9%A1%8C%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E7%B8%BD%E8%A6%BD.png"/></a></figure><h2 id="42909431-1bf1-8059-bd54-e68bdfa95d4f" class="" dir="auto">原始對話</h2><p id="42909431-1bf1-80d0-b930-d453525442a7" class="" dir="auto"><a href="https://chatgpt.com/share/6b0e4496-a390-83e8-8b4e-6c4e662175ed">https://chatgpt.com/share/6b0e4496-a390-83e8-8b4e-6c4e662175ed</a> </p><h2 id="42909431-1bf1-802a-8cf6-f024d5dfd28f" class="" dir="auto">心得(作品討論，AI使用)</h2><h2 id="42909431-1bf1-8098-b17e-f87decb41912" class="" dir="auto">設計桌曆圖像</h2><figure id="42909431-1bf1-802d-86a5-d58d2f9d9460" class="image" data-notion-image="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%EF%BC%9A%E8%8A%B1%E7%93%A3%E7%A6%AE%E7%89%A9%E7%9B%92%E6%A1%8C%E6%9B%86.png" dir="ltr"><a href="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%EF%BC%9A%E8%8A%B1%E7%93%A3%E7%A6%AE%E7%89%A9%E7%9B%92%E6%A1%8C%E6%9B%86.png"><img style="width:703.9750366210938px" src="%E3%80%8A%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%E3%80%8B%E4%B8%BB%E9%A1%8C%E5%BC%8F%E7%9F%A5%E8%AD%98%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83/%E6%91%BA%E7%9B%92%E5%8D%81%E4%BA%8C%E6%9C%88%EF%BC%9A%E8%8A%B1%E7%93%A3%E7%A6%AE%E7%89%A9%E7%9B%92%E6%A1%8C%E6%9B%86.png"/></a></figure><p id="42909431-1bf1-80cc-b5e8-c9f4d31639bf" class="" dir="auto">
+</p><p id="42909431-1bf1-8090-9b0d-de4fb05343cd" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
